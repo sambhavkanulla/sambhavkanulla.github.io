@@ -37,3 +37,14 @@ Open its file, click the three dots at the top right, and choose "Delete file".
 - Keep the three dashes `---` at the top and bottom of the block at the top of case studies.
 - Lines starting with `<!-- ADD ... -->` are notes to you. Replace them with real text, then delete the markers.
 - If the site stops updating, open the repo's "Actions" tab and look for a red cross. Paste the error message to Claude and I can fix it.
+
+---
+
+## Two portfolios: Post Order and Storefront (current structure)
+
+- `/` is a short chooser page. `/post-order/` and `/storefront/` are the two full portfolios.
+- Both are built from ONE template, `_includes/lens-home.html`, so any layout or design change shows up on both.
+- The words, numbers, case studies and competency order for each one live in `_data/lenses.yml`.
+- To use a separate resume per portfolio, set `resume_file` in `_data/lenses.yml` (leave "" to use the main resume).
+- Shared content (education, career timeline, leadership, recognition) stays in `_data/leader.yml` and `_data/experience.yml`.
+- The look (light/dark themes, pill header, hero) is in `assets/css/theme.css`.
