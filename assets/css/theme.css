@@ -189,3 +189,21 @@ html { scroll-padding-top: 90px; }
 }
 
 .hero-meta { margin: 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted); }
+
+/* ---- "Recent roles" card: timeline, no tags ---- */
+.now-card { padding: 22px 24px 8px; }
+.now-head { margin: 0 0 18px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.now-list { list-style: none; margin: 0; padding: 0; position: relative; }
+.now-list::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 26px; width: 1px; background: var(--line-strong); }
+.now-item { position: relative; padding: 0 0 20px 28px; }
+.now-item::before { content: ""; position: absolute; left: 0; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line-strong); }
+.now-item.is-current::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+html[data-theme="dark"] .now-item.is-current::before { background: var(--accent-2); border-color: var(--accent-2); }
+.now-item a { display: flex; flex-direction: column; gap: 2px; color: var(--text); }
+.now-item a:hover { text-decoration: none; }
+.now-item a:hover .now-title { color: var(--accent); }
+html[data-theme="dark"] .now-item a:hover .now-title { color: var(--accent-2); }
+.now-dates { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--muted); }
+.now-item .now-title { font-weight: 600; font-size: 1.02rem; line-height: 1.3; transition: color 0.15s; }
+.now-item .now-sub { font-size: 0.86rem; color: var(--muted); }
+@media (max-width: 760px) { .now-card { padding: 18px 18px 4px; } .now-item { padding-bottom: 18px; } }

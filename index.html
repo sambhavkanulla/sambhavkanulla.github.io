@@ -24,15 +24,19 @@ permalink: /
     <a class="btn btn-ghost" href="{{ p.linkedin }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V17"/></svg>LinkedIn</a>
   </p>
     </div>
-    <aside class="now-card" aria-label="Current and recent roles">
-      <div class="now-head"><span>Now</span><span>Roles</span></div>
-      {% for job in site.data.experience limit: 3 %}{% if job.url %}
-      <a class="now-row" href="{{ '/experience/' | relative_url }}">
-        <span class="now-mark">{{ job.company | slice: 0 }}</span>
-        <span class="now-text"><span class="now-title">{{ job.title }}</span><span class="now-sub">{{ job.company | split: " (" | first }}</span></span>
-        <span class="now-tag{% if forloop.first %} live{% endif %}">{% if forloop.first %}In role{% else %}Previously{% endif %}</span>
-      </a>
-      {% endif %}{% endfor %}
+    <aside class="now-card" aria-label="Recent roles">
+      <p class="now-head">Recent roles</p>
+      <ol class="now-list">
+        {% for job in site.data.experience limit: 3 %}{% if job.url %}
+        <li class="now-item{% if forloop.first %} is-current{% endif %}">
+          <a href="{{ '/experience/' | relative_url }}">
+            <span class="now-dates">{{ job.dates | replace: " - ", " &ndash; " }}</span>
+            <span class="now-title">{{ job.title }}</span>
+            <span class="now-sub">{{ job.company | split: " (" | first }}</span>
+          </a>
+        </li>
+        {% endif %}{% endfor %}
+      </ol>
     </aside>
   </div>
 </section>
