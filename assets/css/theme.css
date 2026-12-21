@@ -187,3 +187,5 @@ html { scroll-padding-top: 90px; }
   .now-card { padding: 14px; }
   .now-row { padding: 12px; gap: 12px; }
 }
+
+.hero-meta { margin: 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted); }
