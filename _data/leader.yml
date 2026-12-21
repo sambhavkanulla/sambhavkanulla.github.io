@@ -3,7 +3,8 @@
 # Sections with an empty list are hidden automatically, so you can fill them in later:
 #   talks, testimonials, frameworks
 # ------------------------------------------------------------
-headline: ""
+headline_a: "Storefront to doorstep,"
+headline_em: "built lean."
 philosophy: "12+ years in building Storefront and Post Order Experience products for D2C, e-commerce and quick commerce brands, built with lean teams and powered by AI."
 
 bio:

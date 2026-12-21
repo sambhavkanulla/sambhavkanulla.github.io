@@ -5,27 +5,44 @@ permalink: /
 ---
 {% assign p = site.data.profile %}
 {% assign L = site.data.leader %}
-<section class="hero ph-hero">
-  <h1 class="name">{{ p.name }}</h1>
-  <p class="role-box">{{ p.role }}</p>
-  <hr class="rule">
-  {% if L.headline != "" %}<p class="ph-headline">{{ L.headline }}</p>{% endif %}
-  <p class="ph-philosophy">{{ L.philosophy }}</p>
-  <div class="ph-domain-rows" aria-label="Domain areas">
-    {% for line in p.keywords %}<ul class="domains">{% assign parts = line | split: "|" %}{% for part in parts %}<li>{{ part | strip }}</li>{% endfor %}</ul>{% endfor %}
+<section class="hero ph-hero hero-v3">
+  <div class="hero-meta">
+    {% if p.availability %}<span class="avail"><i class="dot" aria-hidden="true"></i>{{ p.availability }}</span>{% endif %}
+    <span class="loc">{{ p.location }}</span>
+    <span class="clock" id="clock" aria-hidden="true"></span>
   </div>
-  <p class="edu">
+  <p class="hero-name">{{ p.name }}<span class="role-box">{{ p.role }}</span></p>
+  <h1 class="hero-title">{{ L.headline_a }} <span class="ital">{{ L.headline_em }}</span></h1>
+  <div class="hero-grid">
+    <div class="hero-main">
+      <p class="ph-philosophy">{{ L.philosophy }}</p>
+      <div class="ph-domain-rows" aria-label="Domain areas">
+        {% for line in p.keywords %}<ul class="domains">{% assign parts = line | split: "|" %}{% for part in parts %}<li>{{ part | strip }}</li>{% endfor %}</ul>{% endfor %}
+      </div>
+      <p class="edu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9v6"/></svg>
     {% for e in p.education %}<span>{{ e }}</span>{% endfor %}
   </p>
-  <p class="cta-row hero-cta">
+      <p class="cta-row hero-cta">
     {% if p.resume_file != "" %}<a class="btn" href="{{ p.resume_file | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Resume</a>{% endif %}
     <a class="btn btn-ghost" href="mailto:{{ p.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
     <a class="btn btn-ghost" href="{{ p.linkedin }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V17"/></svg>LinkedIn</a>
   </p>
+    </div>
+    <aside class="now-card" aria-label="Current and recent roles">
+      <div class="now-head"><span>Now</span><span>Roles</span></div>
+      {% for job in site.data.experience limit: 3 %}{% if job.url %}
+      <a class="now-row" href="{{ '/experience/' | relative_url }}">
+        <span class="now-mark">{{ job.company | slice: 0 }}</span>
+        <span class="now-text"><span class="now-title">{{ job.title }}</span><span class="now-sub">{{ job.company | split: " (" | first }}</span></span>
+        <span class="now-tag{% if forloop.first %} live{% endif %}">{% if forloop.first %}In role{% else %}Previously{% endif %}</span>
+      </a>
+      {% endif %}{% endfor %}
+    </aside>
+  </div>
 </section>
 
-<div class="ph-numbers">
+<div class="ph-numbers reveal">
   {% for n in L.numbers %}
   <div class="ph-number">
     <div class="ph-num-top">
@@ -37,8 +54,9 @@ permalink: /
   </div>{% endfor %}
 </div>
 
-<section class="ph-section">
-  <h2>Executive summary</h2>
+<section class="ph-section reveal" id="summary">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-label">Executive summary</span></div>
+  <h2 class="sec-title">Customer experience <span class="ital">meets operations.</span></h2>
   <div class="ph-two">
     <div class="prose">{% for para in L.bio %}<p>{{ para }}</p>{% endfor %}</div>
     <aside class="bring">
@@ -48,15 +66,17 @@ permalink: /
   </div>
 </section>
 
-<section class="ph-section">
-  <h2>Core competencies</h2>
+<section class="ph-section reveal" id="competencies">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-label">Core competencies</span></div>
+  <h2 class="sec-title">Core <span class="ital">competencies.</span></h2>
   <div class="ph-comp">
     {% for c in L.competencies %}<div class="ph-comp-item"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></div>{% endfor %}
   </div>
 </section>
 
-<section class="ph-section">
-  <h2>Strategic case studies</h2>
+<section class="ph-section reveal" id="work">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-label">Case studies</span></div>
+  <h2 class="sec-title">Strategic <span class="ital">case studies.</span></h2>
   <div class="ph-cases">
     {% for slug in L.case_studies %}
       {% assign path = '/case-studies/' | append: slug | append: '/' %}
@@ -64,6 +84,7 @@ permalink: /
       {% if cs %}
       <a class="ph-case" href="{{ cs.url | relative_url }}">
         <div class="ph-case-main">
+          <div class="tags">{% for k in cs.areas %}{% assign ar = site.data.areas | where: "key", k | first %}<span class="tag">{{ ar.short }}</span>{% endfor %}</div>
           <h3>{{ cs.title }}</h3>
           <p>{{ cs.tagline }}</p>
           <span class="ph-case-link">Read the full story &rarr;</span>
@@ -78,8 +99,9 @@ permalink: /
   <p class="area-more"><a href="{{ '/case-studies/' | relative_url }}">All case studies &rarr;</a></p>
 </section>
 
-<section class="ph-section">
-  <h2>Leadership and org building</h2>
+<section class="ph-section reveal" id="leadership">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-label">Leadership</span></div>
+  <h2 class="sec-title">Leadership and <span class="ital">org building.</span></h2>
   <div class="ph-lead">
     {% for g in L.leadership %}
     <div class="ph-lead-item"><h3>{{ g.title }}</h3><ul>{% for pt in g.points %}<li>{{ pt }}</li>{% endfor %}</ul></div>
@@ -106,8 +128,9 @@ permalink: /
 </section>
 {% endif %}
 
-<section class="ph-section">
-  <h2>Career</h2>
+<section class="ph-section reveal" id="career">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-label">Career</span></div>
+  <h2 class="sec-title">The <span class="ital">career</span> so far.</h2>
   <ul class="ph-career">
     {% for job in site.data.experience %}{% if job.url %}
     <li><span class="ph-career-co">{{ job.company }}</span><span class="ph-career-role">{{ job.title }}</span><span class="ph-career-dates">{{ job.dates }}</span></li>
