@@ -103,12 +103,12 @@ html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 }
 
 /* ---- home hero (no card, big headline) ---------------------------------- */
-.hero.hero-v3 { margin: 22px 0 0; padding: 38px 0 6px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.hero.hero-v3 { margin: 22px 0 0; padding: 22px 0 6px; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
 .avail { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.76rem; }
 .avail .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); animation: pulse 2.4s ease-out infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(120, 200, 150, 0.55); } 70% { box-shadow: 0 0 0 8px rgba(120, 200, 150, 0); } 100% { box-shadow: 0 0 0 0 rgba(120, 200, 150, 0); } }
-.hero-name { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 40px 0 14px; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.01em; }
+.hero-name { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 14px; font-size: 1.02rem; font-weight: 600; letter-spacing: 0.01em; }
 .hero-name .role-box { margin: 0; padding: 4px 12px; font-size: 0.68rem; letter-spacing: 0.22em; border-color: var(--line-strong); }
 .hero-title { margin: 0; max-width: 15ch; font-size: clamp(2.7rem, 7.4vw, 5.6rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; text-wrap: balance; }
 .hero-title .ital { font-size: 1.08em; }
