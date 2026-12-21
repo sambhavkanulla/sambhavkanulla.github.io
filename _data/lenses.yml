@@ -23,7 +23,7 @@ post-order:
     - "Order Fulfilment | Ops Tech | AI/ML"
   summary_a: "Fulfilment, delivery and"
   summary_em: "returns."
-  bio_first: "Product leader with 12+ years building the post-order experience for e-commerce, quick commerce, food delivery and retail: order fulfilment, delivery, returns and customer support, and the operations tools and algorithms behind them."
+  bio_first: "Order fulfilment, delivery, returns and customer support for e-commerce, quick commerce, food delivery and retail, and the operations tools and algorithms that keep every order on track."
   competency_order: [0, 2, 3, 4, 5, 1]
   card_title: "Post Order Experience"
   card_blurb: "Supply chain, logistics, customer service and the ops tech behind every order after checkout."
@@ -53,7 +53,7 @@ storefront:
     - "D2C | E-commerce | Marketplace | AI/ML"
   summary_a: "Conversion, offers and"
   summary_em: "growth."
-  bio_first: "Product leader with 12+ years growing D2C and e-commerce brands through the storefront: conversion funnels, landing pages, offers, flash sales and app launches, backed by the fast delivery that keeps customers coming back."
+  bio_first: "Conversion funnels, landing pages, offers, flash sales and app launches that grow D2C and e-commerce brands, backed by the fast delivery that keeps customers coming back."
   competency_order: [0, 1, 4, 3, 5, 2]
   card_title: "Storefront & D2C Growth"
   card_blurb: "Conversion funnels, offers, growth hacks and app experiences that grow D2C brands."
