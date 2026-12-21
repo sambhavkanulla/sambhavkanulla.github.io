@@ -115,7 +115,7 @@ html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-top: 44px; }
 .hero-v3 .ph-philosophy, .hero-v3 .ph-name + .ph-philosophy { margin: 0; max-width: 560px; font-size: 1.14rem; line-height: 1.6; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .hero-v3 .ph-domain-rows { margin-top: 22px; }
-.hero-v3 .domains { gap: 8px; }
+.hero-v3 .domains { gap: 8px; } .hero-v3 .domains li { letter-spacing: 0.1em; padding: 6px 13px; font-size: 0.7rem; }
 .hero-v3 .edu { margin-top: 18px; }
 .hero-v3 .cta-row { margin-top: 26px; }
 

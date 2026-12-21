@@ -84,14 +84,26 @@
     f(); setInterval(f, 20000);
   }
 
-  var items = document.querySelectorAll('.reveal');
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
   if (!items.length) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (calm || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  items.forEach(function (el) { io.observe(el); });
+  var show = function () { items.forEach(function (el) { el.classList.add('in'); }); items = []; };
+  if (calm) { show(); return; }
+  var pending = false;
+  var check = function () {
+    pending = false;
+    var h = window.innerHeight || 800;
+    items = items.filter(function (el) {
+      if (el.getBoundingClientRect().top < h * 0.94) { el.classList.add('in'); return false; }
+      return true;
+    });
+  };
+  var go = function () { if (!pending && items.length) { pending = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', go, { passive: true });
+  window.addEventListener('resize', go);
+  window.addEventListener('load', go);
+  check();
+  setTimeout(show, 6000);
 })();
 </script>
 </body>
