@@ -1,0 +1,70 @@
+# ------------------------------------------------------------
+# THE TWO PORTFOLIOS  -  Post Order and Storefront
+# Both pages (/post-order/ and /storefront/) are built from the same template
+# (_includes/lens-home.html), so any layout change appears on both automatically.
+# Edit the words, numbers and case studies for each one below.
+#   key           = Domain Area used to filter Case studies and Experience (ops | d2c)
+#   resume_file   = leave "" to use the main resume; or give a path like "/Sambhav_Kanulla_Resume_PostOrder.pdf"
+#   competency_order = order of the 6 competencies in leader.yml (0 = first one)
+#   case_studies  = file names (without .md) from the _case_studies folder
+# icon: trend | chart | coin | unlock | support | clock | box | ticket ; tone: up | down | save | scale
+# ------------------------------------------------------------
+post-order:
+  key: ops
+  slug: post-order
+  label: "Post Order"
+  page_title: "Post Order Experience Product Leader"
+  resume_file: ""
+  headline_a: "Order to doorstep,"
+  headline_em: "built lean."
+  philosophy: "12+ years building Post Order Experience products across supply chain, logistics and customer service for e-commerce, quick commerce and D2C brands, built with lean teams and powered by AI. I lead Global and Flagship products across the brand portfolio, from strategy to launch."
+  keywords:
+    - "Post Order | Customer Service | Supply Chain | Logistics"
+    - "Order Fulfilment | Ops Tech | AI/ML"
+  summary_a: "Fulfilment, delivery and"
+  summary_em: "returns."
+  bio_first: "Product leader with 12+ years building the post-order experience for e-commerce, quick commerce, food delivery and retail: order fulfilment, delivery, returns and customer support, and the operations tools and algorithms behind them."
+  competency_order: [0, 2, 3, 4, 5, 1]
+  card_title: "Post Order Experience"
+  card_blurb: "Supply chain, logistics, customer service and the ops tech behind every order after checkout."
+  case_studies:
+    - post-order-experience-my-orders-and-rms
+    - optimized-delivery-and-free-delivery
+    - ai-operations-optimizer-and-otb
+    - fast-delivery-same-day-and-2-hour
+  numbers:
+    - { value: "-90%", icon: "support", tone: "down", label: "customer support tickets" }
+    - { value: "₹3 Cr", icon: "coin", tone: "save", label: "saved in logistics costs (about $300k)" }
+    - { value: "-12 min", icon: "clock", tone: "down", label: "average delivery time" }
+    - { value: "32%", icon: "unlock", tone: "save", label: "working capital released through inventory planning" }
+    - { value: "2.5M+", icon: "box", tone: "scale", label: "orders a day on products I owned" }
+
+storefront:
+  key: d2c
+  slug: storefront
+  label: "Storefront"
+  page_title: "Storefront and D2C Growth Product Leader"
+  resume_file: ""
+  headline_a: "Click to checkout,"
+  headline_em: "built to convert."
+  philosophy: "12+ years building Storefront products for D2C and e-commerce brands: conversion funnels, offers, growth hacks and app experiences, built with lean teams and powered by AI. I lead Global and Flagship products across the brand portfolio, from strategy to launch."
+  keywords:
+    - "Storefront | Conversion Funnel | Growth Hacks | Offers"
+    - "D2C | E-commerce | Marketplace | AI/ML"
+  summary_a: "Conversion, offers and"
+  summary_em: "growth."
+  bio_first: "Product leader with 12+ years growing D2C and e-commerce brands through the storefront: conversion funnels, landing pages, offers, flash sales and app launches, backed by the fast delivery that keeps customers coming back."
+  competency_order: [0, 1, 4, 3, 5, 2]
+  card_title: "Storefront & D2C Growth"
+  card_blurb: "Conversion funnels, offers, growth hacks and app experiences that grow D2C brands."
+  case_studies:
+    - conversion-funnel-and-app
+    - conversion-and-offers
+    - two-brand-conversion-funnel
+    - fast-delivery-same-day-and-2-hour
+  numbers:
+    - { value: "3x", icon: "chart", tone: "up", label: "revenue growth for a D2C fashion brand" }
+    - { value: "+56%", icon: "chart", tone: "up", label: "average order value for a D2C brand" }
+    - { value: "4x", icon: "trend", tone: "up", label: "revenue added by flash sale tools" }
+    - { value: "2x", icon: "trend", tone: "up", label: "conversion on special collection pages" }
+    - { value: "7x", icon: "trend", tone: "up", label: "sales growth in 3 quarters" }
